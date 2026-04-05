@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RSA - Vuz-256</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="logo">Vuz-256</div>
+      <div class="nav-links">
+        <a href="index.html">TRANG CHỦ</a>
+        <a href="mod.html">TÍNH MODULO</a>
+        <a href="inv.html">TÌM NGHỊCH ĐẢO</a>
+        <a href="diffie_hellman.html">DIFFIE-HELLMAN</a>
+        <a href="rsa.html" class="active">RSA</a>
+        <a href="elgamal.html">ELGAMAL</a>
+        <a href="dsa.html">DSA</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <h2>Mô phỏng Hệ mật RSA</h2>
+      <div class="simulation-grid">
+        <div class="actor-box bob-box">
+          <span class="actor-title">👨‍🦱 Bob (Tạo khóa)</span>
+          <div class="input-item">
+            <label>Số p:</label><input type="number" id="rsaP" value="19" />
+          </div>
+          <div class="input-item">
+            <label>Số q:</label><input type="number" id="rsaQ" value="23" />
+          </div>
+          <div class="input-item">
+            <label>Số e:</label><input type="number" id="rsaE" value="31" />
+          </div>
+          <button onclick="rsaGenerateKey()" style="width: 100%">
+            1. Bob tạo khóa
+          </button>
+          <div id="bobKeyResult" style="display: none; margin-top: 10px">
+            <p>Khóa công khai: <b id="pubKeyDisplay"></b></p>
+            <p>Khóa bí mật: <b id="privKeyDisplay"></b></p>
+          </div>
+        </div>
+
+        <div class="actor-box alice-box">
+          <span class="actor-title">👩‍🦰 Alice (Mã hóa)</span>
+          <div class="input-item">
+            <label>Bản rõ M:</label><input type="number" id="rsaM" value="41" />
+          </div>
+          <button onclick="rsaEncrypt()" style="width: 100%">
+            2. Alice gửi tin mã hóa
+          </button>
+          <hr />
+          <div class="input-item">
+            <label>Bản mã C:</label><input type="number" id="rsaC_Input" />
+          </div>
+          <button
+            onclick="rsaDecrypt()"
+            style="width: 100%; background: #ed8936"
+          >
+            3. Bob giải mã
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="rsaResult"
+        class="result-card"
+        style="display: none; margin-top: 20px"
+      >
+        <div id="rsaCalculationSteps"></div>
+      </div>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="rsa.js"></script>
+  </body>
+</html>
