@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diffie-Hellman - Vuz-256</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="logo">Vuz-256</div>
+      <div class="nav-links">
+        <a href="index.html">TRANG CHỦ</a>
+        <a href="mod.html">TÍNH MODULO</a>
+        <a href="inv.html">TÌM NGHỊCH ĐẢO</a>
+        <a href="diffie_hellman.html" class="active">DIFFIE-HELLMAN</a>
+        <a href="rsa.html">RSA</a>
+        <a href="elgamal.html">ELGAMAL</a>
+        <a href="dsa.html">DSA</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <h2>Trao đổi khóa Diffie-Hellman</h2>
+      <div class="input-group">
+        <div class="input-item">
+          <label>Số nguyên tố (p):</label
+          ><input type="number" id="dhP" value="7669" />
+        </div>
+        <div class="input-item">
+          <label>Cơ số (a):</label><input type="number" id="dhA" value="6" />
+        </div>
+      </div>
+
+      <div class="simulation-grid">
+        <div class="actor-box alice-box">
+          <span class="actor-title">👩‍🦰 Alice</span>
+          <div class="input-item">
+            <label>Số bí mật (xA):</label
+            ><input type="number" id="dhXA" value="338" />
+          </div>
+        </div>
+        <div class="actor-box bob-box">
+          <span class="actor-title">👨‍🦱 Bob</span>
+          <div class="input-item">
+            <label>Số bí mật (xB):</label
+            ><input type="number" id="dhXB" value="336" />
+          </div>
+        </div>
+      </div>
+      <button onclick="calcDiffie()" style="margin-top: 15px; width: 100%">
+        Mô phỏng trao đổi khóa
+      </button>
+
+      <div id="dhResult" class="result-card" style="display: none">
+        <div id="dhSteps"></div>
+      </div>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="diffie_hellman.js"></script>
+  </body>
+</html>
