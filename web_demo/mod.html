@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tính Modulo - Vuz-256</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="logo">Vuz-256</div>
+      <div class="nav-links">
+        <a href="index.html">TRANG CHỦ</a>
+        <a href="mod.html" class="active">TÍNH MODULO</a>
+        <a href="inv.html">TÌM NGHỊCH ĐẢO</a>
+        <a href="diffie_hellman.html">DIFFIE-HELLMAN</a>
+        <a href="rsa.html">RSA</a>
+        <a href="elgamal.html">ELGAMAL</a>
+        <a href="dsa.html">DSA</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <h2>Hạ bậc bình phương liên tiếp</h2>
+      <div class="input-group">
+        <input type="number" id="base" placeholder="Cơ số (a)" />
+        <span>^</span>
+        <input type="number" id="exp" placeholder="Số mũ (k)" />
+        <span>mod</span>
+        <input type="number" id="modn" placeholder="Modulo (n)" />
+        <button onclick="calcPowerMod()">Tính toán chi tiết</button>
+      </div>
+      <div id="modResult" class="result-card" style="display: none">
+        <div id="binaryProcess"></div>
+        <table>
+          <thead>
+            <tr>
+              <th>Bước</th>
+              <th>Biểu thức</th>
+              <th>Kết quả Modulo</th>
+              <th>Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody id="modTableBody"></tbody>
+        </table>
+        <p id="finalModRes" style="margin-top: 15px"></p>
+      </div>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="mod.js"></script>
+  </body>
+</html>
