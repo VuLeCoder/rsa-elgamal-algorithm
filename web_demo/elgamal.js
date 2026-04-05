@@ -8,7 +8,7 @@ function elKeyGen() {
   el_y = powerMod(el_a, el_x, el_q);
 
   document.getElementById("pubKeyVal").innerText =
-    `{p, q, y} = ${el_q}, ${el_a}, ${el_y}}`;
+    `{q, a, yA} = {${el_q}, ${el_a}, ${el_y}}`;
   document.getElementById("bobKeyDisplay").style.display = "block";
 
   const steps = document.getElementById("elSteps");
@@ -17,7 +17,7 @@ function elKeyGen() {
         <div class="step-box">
             <h3>📜 Bước 1: Bob tạo khóa</h3>
             <p>Khóa bí mật: <b>x = ${el_x}</b></p>
-            <p>Khóa công khai y = aˣ mod p = ${el_a}<sup>${el_x}</sup> mod ${el_q} = <b>${el_y}</b></p>
+            <p>Khóa công khai yA = a<sup>xA</sup> mod p = ${el_a}<sup>${el_x}</sup> mod ${el_q} = <b>${el_y}</b></p>
         </div>
         <div id="el-encrypt-step"></div>
         <div id="el-decrypt-step"></div>
@@ -43,8 +43,8 @@ function elEncrypt() {
         <hr>
         <div class="step-box"">
             <h3>🔐 Bước 2: Alice mã hóa và gửi</h3>
-            <p>1. c1 = gᵏ mod p = ${el_a}<sup>${k}</sup> mod ${el_q} = <b>${c1}</b></p>
-            <p>2. c2 = (m * yᵏ) mod p = (${m} * ${el_y}<sup>${k}</sup>) mod ${el_q} = <b>${c2}</b></p>
+            <p>1. c1 = a<sup>k</sup> mod q = ${el_a}<sup>${k}</sup> mod ${el_q} = <b>${c1}</b></p>
+            <p>2. c2 = (m · yA<sup>k</sup>) mod q = (${m} · ${el_y}<sup>${k}</sup>) mod ${el_q} = <b>${c2}</b></p>
             <p>➡️ Bản mã {c1, c2} = {${c1}, ${c2}} đã được gửi tới Bob.</p>
         </div>
     `;
@@ -67,9 +67,9 @@ function elDecrypt() {
         <hr>
         <div class="step-box"">
             <h3>🔓 Bước 3: Bob giải mã</h3>
-            <p>1. Thành phần s = c1ˣ mod p = ${c1}<sup>${el_x}</sup> mod ${el_q} = <b>${s}</b></p>
+            <p>1. Tính s = c1<sup>xA</sup> mod q = ${c1}<sup>${el_x}</sup> mod ${el_q} = <b>${s}</b></p>
             <p>2. Nghịch đảo s⁻¹ mod ${el_q} = <b>${s_inv}</b></p>
-            <p>3. Bản rõ M = (c2 * s⁻¹) mod p = (${c2} * ${s_inv}) mod ${el_q} = <b class="highlight-res">${m_recovered}</b></p>
+            <p>3. Bản rõ M = (c2 · s⁻¹) mod q = (${c2} · ${s_inv}) mod ${el_q} = <b class="highlight-res">${m_recovered}</b></p>
         </div>
     `;
 }

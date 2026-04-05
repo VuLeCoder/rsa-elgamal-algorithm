@@ -1,24 +1,18 @@
 function calcDiffie() {
-  // Lấy giá trị và chuyển sang BigInt để tính toán chính xác
   const p = BigInt(document.getElementById("dhP").value);
   const a = BigInt(document.getElementById("dhA").value);
   const xA = BigInt(document.getElementById("dhXA").value);
   const xB = BigInt(document.getElementById("dhXB").value);
 
-  // Bước 1 & 2: Tính giá trị công khai A và B
   const yA = powerMod(a, xA, p);
   const yB = powerMod(a, xB, p);
 
-  // Bước 3: Tính khóa chung K
-  // Alice tính K = B^a mod p
-  // Bob tính K = A^b mod p
   const Ka = powerMod(yB, xA, p);
   const Kb = powerMod(yA, xB, p);
 
   const stepsDiv = document.getElementById("dhSteps");
   document.getElementById("dhResult").style.display = "block";
 
-  // Hiển thị quy trình chi tiết
   stepsDiv.innerHTML = `
         <div class="step-box">
             <p><b>1. Alice gửi cho Bob:</b> yA = a<sup>xA</sup> mod p = ${a}<sup>${xA}</sup> mod ${p} = <b class="highlight-res">${yA}</b></p>
