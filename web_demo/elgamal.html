@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ElGamal - Vuz-256</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="logo">Vuz-256</div>
+      <div class="nav-links">
+        <a href="index.html">TRANG CHỦ</a>
+        <a href="mod.html">TÍNH MODULO</a>
+        <a href="inv.html">TÌM NGHỊCH ĐẢO</a>
+        <a href="diffie_hellman.html">DIFFIE-HELLMAN</a>
+        <a href="rsa.html">RSA</a>
+        <a href="elgamal.html" class="active">ELGAMAL</a>
+        <a href="dsa.html">DSA</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <h2>Hệ mật ElGamal</h2>
+
+      <div class="input-group">
+        <div class="input-item">
+          <label>Số nguyên tố (q):</label>
+          <input type="number" id="elQ" value="7243" />
+        </div>
+        <div class="input-item">
+          <label>Số alpha (a):</label>
+          <input type="number" id="elA" value="3" />
+        </div>
+      </div>
+
+      <div class="simulation-grid">
+        <div class="actor-box bob-box">
+          <span class="actor-title">👨‍🦱 Bob (Chủ sở hữu khóa)</span>
+          <div class="input-item">
+            <label>Khóa bí mật (xA):</label
+            ><input type="number" id="elX" value="346" />
+          </div>
+          <button onclick="elKeyGen()" style="width: 100%; margin-bottom: 10px">
+            1. Tạo khóa công khai
+          </button>
+
+          <div
+            id="bobKeyDisplay"
+            style="
+              display: none;
+              background: #eef2f7;
+              padding: 8px;
+              border-radius: 4px;
+              font-size: 0.9em;
+              margin-bottom: 10px;
+            "
+          >
+            Khóa công khai: <b id="pubKeyVal"></b>
+          </div>
+
+          <hr />
+          <div class="input-item" style="margin-top: 10px">
+            <label>Bản mã C1:</label><input type="number" id="elC1_Input" />
+          </div>
+          <div class="input-item">
+            <label>Bản mã C2:</label><input type="number" id="elC2_Input" />
+          </div>
+          <button
+            onclick="elDecrypt()"
+            style="width: 100%; background: #ed8936"
+          >
+            3. Giải mã
+          </button>
+        </div>
+
+        <div class="actor-box alice-box">
+          <span class="actor-title">👩‍🦰 Alice (Người gửi)</span>
+          <div class="input-item">
+            <label>Bản rõ (M):</label
+            ><input type="number" id="elM" value="428" />
+          </div>
+          <div class="input-item">
+            <label>Số ngẫu nhiên (k):</label
+            ><input type="number" id="elK" value="42" />
+          </div>
+          <p style="font-size: 0.8em; color: #666">
+            (Sử dụng khóa công khai của Bob để mã hóa)
+          </p>
+          <button onclick="elEncrypt()" style="width: 100%">
+            2. Mã hóa và Gửi
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="elResult"
+        class="result-card"
+        style="display: none; margin-top: 20px"
+      >
+        <div id="elSteps"></div>
+      </div>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="elgamal.js"></script>
+  </body>
+</html>
