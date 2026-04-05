@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tìm Nghịch đảo - Vuz-256</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <div class="logo">Vuz-256</div>
+      <div class="nav-links">
+        <a href="index.html">TRANG CHỦ</a>
+        <a href="mod.html">TÍNH MODULO</a>
+        <a href="inv.html" class="active">TÌM NGHỊCH ĐẢO</a>
+        <a href="diffie_hellman.html">DIFFIE-HELLMAN</a>
+        <a href="rsa.html">RSA</a>
+        <a href="elgamal.html">ELGAMAL</a>
+        <a href="dsa.html">DSA</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <h2>Tìm nghịch đảo Modulo (Euclid mở rộng)</h2>
+      <div class="input-group">
+        <span>Tìm nghịch đảo của</span>
+        <input type="number" id="invA" placeholder="a" />
+        <span>mod</span>
+        <input type="number" id="invM" placeholder="m" />
+        <button onclick="calcInverse()">Xây bảng Euclid</button>
+      </div>
+      <div id="invResult" class="result-card" style="display: none">
+        <table>
+          <thead>
+            <tr>
+              <th>Q</th>
+              <th>A1</th>
+              <th>A2</th>
+              <th>A3</th>
+              <th>B1</th>
+              <th>B2</th>
+              <th>B3</th>
+            </tr>
+          </thead>
+          <tbody id="invTableBody"></tbody>
+        </table>
+        <p id="finalInvRes" style="margin-top: 15px"></p>
+      </div>
+    </div>
+
+    <script src="common.js"></script>
+    <script src="inv.js"></script>
+  </body>
+</html>
